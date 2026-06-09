@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SABLYN — Brand Bible</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --cream-dark: #EDE7D9;
+    --ink: #1A1A18;
+    --ink-light: #4A4A44;
+    --ink-faint: #9A9A90;
+    --rule: #C8C0B0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wordmark {
+    font-family: 'Jost', sans-serif;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+  }
+
+  /* COVER */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 80px 100px;
+    border-bottom: 1px solid var(--rule);
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .cover-brand {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  .cover-sub {
+    font-size: 13px;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+    line-height: 2;
+  }
+
+  .cover-meta {
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em;
+  }
+
+  /* LAYOUT */
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 80px 100px 80px;
+  }
+
+  /* CONTENTS */
+  .contents {
+    padding: 60px 100px;
+    max-width: 960px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .contents-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 24px;
+  }
+
+  .contents ol {
+    list-style: none;
+    counter-reset: toc;
+  }
+
+  .contents ol li {
+    counter-increment: toc;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--ink-light);
+    display: flex;
+    gap: 16px;
+  }
+
+  .contents ol li::before {
+    content: "0" counter(toc);
+    color: var(--ink-faint);
+    font-size: 11px;
+    min-width: 28px;
+    padding-top: 2px;
+  }
+
+  .contents ol li:nth-child(n+10)::before {
+    content: counter(toc);
+  }
+
+  /* SECTION */
+  .section {
+    padding: 80px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section:last-child { border-bottom: none; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 40px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section-num {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--ink-faint);
+    min-width: 32px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  /* PROSE */
+  p {
+    margin-bottom: 16px;
+    color: var(--ink-light);
+    font-size: 14.5px;
+    line-height: 1.85;
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  .sablyn { font-weight: 500; color: var(--ink); }
+
+  /* CALLOUT */
+  .callout {
+    border-left: 2px solid var(--ink);
+    padding: 20px 28px;
+    margin: 32px 0;
+    background: var(--cream-dark);
+  }
+
+  .callout p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-style: italic;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* SUB LABEL */
+  .sub-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 500;
+    margin: 40px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* LABEL / VALUE */
+  .lv { margin-bottom: 20px; }
+
+  .lv-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .lv-value {
+    font-size: 14px;
+    color: var(--ink-light);
+    line-height: 1.8;
+  }
+
+  /* BULLET LIST */
+  .bullet-list {
+    list-style: none;
+    margin: 16px 0;
+  }
+
+  .bullet-list li {
+    display: flex;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 14px;
+    color: var(--ink-light);
+    line-height: 1.7;
+  }
+
+  .bullet-list li:last-child { border-bottom: none; }
+
+  .bullet-list li::before {
+    content: "—";
+    color: var(--ink-faint);
+    flex-shrink: 0;
+  }
+
+  /* SPACER */
+  .sp { height: 24px; }
+
+  /* FOOTER */
+  .doc-footer {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 100px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .doc-footer span {
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 768px) {
+    .cover, .page, .contents, .doc-footer { padding-left: 24px; padding-right: 24px; }
+    .cover-title { font-size: 52px; }
+  }
+
+  @media print {
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-brand wordmark">SABLYN</div>
+  <div>
+    <div class="cover-title">Brand<br>Bible</div>
+    <div class="cover-sub">
+      June 2026<br>
+      For internal use and approved external collaborators.<br>
+      Confidential.
+    </div>
+  </div>
+  <div class="cover-meta">sablyn.com</div>
+</div>
+
+<!-- CONTENTS -->
+<div class="contents">
+  <div class="contents-label">Contents</div>
+  <ol>
+    <li>What This Document Is</li>
+    <li>The Brand</li>
+    <li>Who We Are First — The Sweater Brand</li>
+    <li>Founding Story</li>
+    <li>Sable Banoun — The Founder</li>
+    <li>Sable the Person vs. <span class="sablyn">SABLYN</span> the Brand</li>
+    <li>The <span class="sablyn">SABLYN</span> Woman</li>
+    <li>Where We Sit in the Market</li>
+    <li>Competitive Landscape</li>
+    <li>Anti-Positioning — What <span class="sablyn">SABLYN</span> Is Not</li>
+    <li>Brand Voice</li>
+    <li>How We Write — In Practice</li>
+    <li>How We Look — Visual Identity</li>
+    <li>The Foundation — The Permanent Wardrobe</li>
+    <li>Content and Channel Strategy</li>
+    <li>Working With <span class="sablyn">SABLYN</span></li>
+  </ol>
+</div>
+
+<div class="page">
+
+  <!-- 01 -->
+  <div class="section">
+    <div class="section-header"><span class="section-num">01</span><span class="section-title">What This Document Is</span></div>
+    <p>This is the <span class="sablyn">SABLYN</span> brand bible. It exists to ensure that everyone who works on or with this brand — whether on the internal team, in an agency, or as a creative collaborator — is operating from the same understanding of who <span class="sablyn">SABLYN</span> is, what it stands for, and how it speaks and looks.</p>
+    <p><span class="sablyn">SABLYN</span> is a founder-led brand with a clear point of view. That clarity is one of its greatest assets. This document protects it. It is not a rulebook designed to restrict creativity. It is a shared foundation designed to make creative work better — faster, more consistent, and more distinctly <span class="sablyn">SABLYN</span>.</p>
+    <p><span class="sablyn">SABLYN</span> has a clear point of view and a specific woman in mind. Everything in this document exists to help you understand both. The more clearly everyone working on this brand — internally or externally — understands who she is and what she stands for, the better everything gets. The campaigns, the emails, the site, the product. That's the whole point.</p>
+    <p>Read it once in full. Return to it whenever something feels off.</p>
+  </div>
+
+  <!-- 02 -->
+  <div class="section">
+    <div class="section-header"><span class="section-num">02</span><span class="section-title">The Brand</span></div>
+    <p>Born from the belief that comfort is confidence, <span class="sablyn">SABLYN</span> creates clothing for how women want to feel — sophisticated, sensual, and at ease. Crafted in cashmere, silk, and fine knits, each piece is intentionally designed with restraint and warmth, balancing minimalist silhouettes with a feminine edge.</p>
+    <p><span class="sablyn">SABLYN</span> creates a sense of order within the noise of daily life. It generates ease, prioritizes quality and versatility, and moves seamlessly from day to night. It is a collection that works in harmony.</p>
+    <p>Each garment is made to be lived in, returned to, and carried forward — an intimate form of expression rather than a statement. <span class="sablyn">SABLYN</span> is not about dressing for attention, but for alignment. A wardrobe that feels like coming home to yourself.</p>
+    <p><span class="sablyn">SABLYN</span> is an intimate expression of quiet confidence — felt on the skin, carried with intention, and lived in every day.</p>
+    <div class="callout"><p>Comfort is confidence. Not an afterthought. The foundation.</p></div>
+  </div>
+
+  <!-- 03 -->
+  <div class="section">
+    <div class="section-header"><span class="section-num">03</span><span class="section-title">Who We Are First — The Sweater Brand</span></div>
+    <p><span class="sablyn">SABLYN</span> is, first and foremost, a sweater brand.</p>
+    <p>This is not a limitation. It is the clearest possible statement of what we do and how we do it. Everything begins with knitwear and cashmere. The design process starts there. Color is established in cashmere first, and everything else — the silk, the jersey, the denim — builds from that foundation.</p>
+    <p>Being a sweater brand means we have an expertise and a point of view that most brands don't. We understand how fiber behaves. We understand weight, drape, construction, and the particular intimacy of a garment that lives close to the skin. That knowledge informs everything we make, even the pieces that aren't knit.</p>
+    <p>When someone asks what <span class="sablyn">SABLYN</span> is, the answer starts here. We are a knitwear and cashmere brand that has grown into a complete wardrobe system. The sweater is not where we began and then moved on from. It is where we always return.</p>
+  </div>
+
+  <!-- 04 -->
+  <div class="section">
+    <div class="section-header"><span class="section-num">04</span><span class="section-title">Founding Story</span></div>
+    <p><span class="sablyn">SABLYN</span> was founded in Los Angeles in 2017 by Sable Banoun. Born and raised in LA, Sable built the brand around a single belief: when a woman is comfortable, she feels confident.</p>
+    <p>The founding insight was simple and specific. Getting dressed shouldn't be the hardest part of the day. The friction of the morning — the wrong fabric, the wrong fit, the piece that doesn't connect to anything else — costs something. Attention, time, confidence. <span class="sablyn">SABLYN</span> was built to remove that cost entirely.</p>
+    <p>The brand started with cashmere because cashmere is where comfort and quality meet most directly. From that starting point, a complete wardrobe philosophy emerged: monochromatic, body-close, material-first, designed to carry a woman from morning to evening without requiring her to change or think again.</p>
+    <p>What <span class="sablyn">SABLYN</span> makes has evolved. What it believes has not.</p>
+  </div>
+
+  <!-- 05 -->
+  <div class="section">
+    <div class="section-header"><span class="section-num">05</span><span class="section-title">Sable Banoun — The Founder</span></div>
+    <p>Sable Banoun is the founder and creative force behind <span class="sablyn">SABLYN</span>. She is Los Angeles in the truest sense — not the Hollywood version, not the beach version, but the version that is warm and direct and completely herself. She built this brand not as a business exercise but because she genuinely believed something was missing, and she was right.</p>
+    <p>Sable's instincts are the brand's compass. Her aesthetic sense, her relationship to comfort and quality, her particular way of moving through the world — these are not separate from <span class="sablyn">SABLYN</span>. They are the reason <span class="sablyn">SABLYN</span> exists and the reason it feels the way it does.</p>
+    <p>She is warm, unpretentious, and specific about what she loves. She is not a fashion person in the industry sense. She is a woman with exceptional taste and a clear belief about how clothes should make you feel. That distinction matters. It is what keeps the brand honest.</p>
+  </div>
+
+  <!-- 06 -->
+  <div class="section">
+    <div class="section-header"><span class="section-num">06</span><span class="section-title">Sable the Person vs. SABLYN the Brand</span></div>
+    <p><span class="sablyn">SABLYN</span> is a founder-led brand, and that is a genuine strength. Sable's story, her voice, her presence, and her taste are woven into everything the brand does. She is not a figurehead. She is the reason the brand has a soul.</p>
+    <p>At the same time, <span class="sablyn">SABLYN</span> is a brand — not a personal project. The goal is to build something that stands on its own, that has a life and a voice and a visual identity that is larger than any single person. These two things are not in conflict. They reinforce each other when handled well.</p>
+    <p>The distinction matters practically. Sable's personal voice and the brand's voice are different registers. Her personal aesthetic and the brand's aesthetic overlap significantly but are not identical.</p>
+    <p>Sable is <span class="sablyn">SABLYN</span>'s north star. She is the human proof that the brand works. When she speaks as herself — in founder letters, in Sable's Picks, in personal moments — that voice should be warm, direct, and genuinely hers. When <span class="sablyn">SABLYN</span> speaks as a brand — in campaigns, on the website, in marketing — that voice should be minimal, poetic, and editorial. Both are true. Both are necessary. They should not be mistaken for each other.</p>
+    <p>The rule of thumb: Sable the person is the soul of the brand. <span class="sablyn">SABLYN</span> the brand is the amplification of that soul into something that can reach and resonate with women who have never met her. Both deserve to be expressed well. Neither should collapse into the other.</p>
+  </div>
+
+  <!-- 07 -->
+  <div class="section">
+    <div class="section-header"><span class="section-num">07</span><span class="section-title">The SABLYN Woman</span></div>
+    <p>She is 35 to 55. Wealth is established — through her own work, her partner's, or both — and her time is genuinely her own. She splits her life between a thoughtfully designed home in a major city and somewhere quieter: a house in Montecito, a place in the Hamptons, somewhere warm in winter. She travels light and often.</p>
+    <p>She works hard. She just makes sure no one can tell.</p>
+    <p>The skincare routine is extensive. The Pilates is four mornings a week. The blowout, the maintenance, the careful attention to what goes on and near her body — all of it is real, and all of it is invisible by design. She has mastered the performance of effortlessness. Still water on top. Everything else happening underneath.</p>
+    <p>Her wardrobe operates the same way. She shops alongside The Row, Khaite, Nili Lotan, Co Collections, Loro Piana, and Brunello Cucinelli. She knows what quality costs and doesn't need it explained. But what she's selecting for isn't obvious luxury. It's the opposite: clothes that look like they required no thought, because she has done all the thinking in advance. The effort goes into the edit, not the outfit.</p>
+    <p><span class="sablyn">SABLYN</span> fits her because it holds up its end of that performance without showing its work. The cashmere feels deliberate without looking labored. The silk moves the way she moves. She puts it on and the getting-dressed problem disappears — which is the point. Not because she doesn't care, but because she cares enough to have already solved it.</p>
+    <p>She doesn't think of herself as a fashion person, but she has strong instincts. She knows immediately when something is right. She can't always say why — it's the weight, the way it moves, the fact that she felt like herself the moment she put it on. That feeling is the whole thing.</p>
+    <p>She isn't dressing for a room. She's dressing for herself — which, paradoxically, is what makes her always look like the most interesting person in it.</p>
+    <p>She is also, in the deepest sense, a Los Angeles woman — even if she doesn't live there. She understands the particular freedom of a city where the light is warm and the dress code is whatever you decide it is. She moves between worlds without adjusting herself. Michelin restaurants and street food. Cashmere and concrete. The high and the low, navigated with the same ease. She is never out of place because she has decided she belongs everywhere. Her clothes support that decision without announcing it.</p>
+    <div class="sp"></div>
+    <p>Understanding her fully means understanding three tensions that live just beneath the surface. These are not problems to solve. They are truths about who she is, and <span class="sablyn">SABLYN</span> must design toward them honestly.</p>
+    <div class="sub-label">The Performance of Effortlessness</div>
+    <p>She works harder than she looks. The Pilates, the skincare, the careful curation — all of it is in service of an aesthetic of ease. She wants the impression to be effortless, not the reality. <span class="sablyn">SABLYN</span>'s role is to hold up its end of that performance without showing its work. The brand does not celebrate laziness. It celebrates the highest form of effort — the kind that erases itself. The brand should never talk about ease in a way that feels passive or lazy. This woman has not given up. She is so in command that she doesn't need to show it.</p>
+    <div class="sub-label">Quiet That Still Wants Credit</div>
+    <p>She has opted out of logos and overt status signals — but not out of status itself. She has moved to a more selective game. She doesn't want recognition from everyone. She wants recognition from people who know how to look. Being seen by someone who understands what they're looking at — without being told — is worth more to her than being seen by everyone. <span class="sablyn">SABLYN</span> must be legible to the initiated while remaining quiet to everyone else. Too invisible and even the right people won't find her. This balance is deliberate.</p>
+    <div class="sub-label">Individuality Within a Shared Uniform</div>
+    <p>She values personal taste and considers herself discerning. And yet she and her circle shop many of the same brands. The no-label aesthetic is, in its own way, a uniform. She knows this, and there's a slight discomfort in it — which is part of what draws her to <span class="sablyn">SABLYN</span>. It isn't ubiquitous yet in her world. There's still some firstness to it. She can be slightly ahead, not obviously following. <span class="sablyn">SABLYN</span> has a window. Use it intentionally.</p>
+    <div class="sp"></div>
+    <div class="lv"><div class="lv-label">In her closet</div><div class="lv-value">The Row, Khaite, Nili Lotan, Co Collections, Loro Piana, Brunello Cucinelli</div></div>
+    <div class="lv"><div class="lv-label">Her world</div><div class="lv-value">Pilates, skincare, considered interiors, art, frequent travel, dinner with interesting people</div></div>
+    <div class="lv"><div class="lv-label">Her relationship to LA</div><div class="lv-value">High and low simultaneously, without apology. Comfortable everywhere. Changed by nowhere.</div></div>
+    <div class="lv"><div class="lv-label">The internal metaphor</div><div class="lv-value">The duck — still on the surface, paddling hard underneath. <span class="sablyn">SABLYN</span> is part of what keeps her looking still.</div></div>
+  </div>
+
+  <!-- 08 -->
+  <div class="section">
+    <div class="section-header"><span class="section-num">08</span><span class="section-title">Where We Sit in the Market</span></div>
+    <p><span class="sablyn">SABLYN</span> occupies a specific and defensible position. It is not trying to be The Row. It is not trying to be Vince. It is not Scandinavian minimalism, New York sophistication, or Parisian chic. It is something more specific and more located: LA ease, carefully considered.</p>
+    <p>That location matters. Los Angeles has a particular cultural register that no other city produces — a high-low fluency, a warmth that coexists with polish, a sensuality that is never trying too hard. <span class="sablyn">SABLYN</span> is the most direct expression of that register in the women's luxury knitwear space. No other brand owns it as specifically as <span class="sablyn">SABLYN</span> can.</p>
+    <div class="sub-label">The Differentiators That Matter Most</div>
+    <div class="lv"><div class="lv-label">Sensuality through material</div><div class="lv-value">The body-close, tactile, skin-aware quality of everything <span class="sablyn">SABLYN</span> makes is more specific than generic minimalism. This is not clothes that disappear. This is clothes that are felt.</div></div>
+    <div class="lv"><div class="lv-label">Wardrobe as system</div><div class="lv-value">Monochromatic logic, connective layering, day-to-night continuity. The customer isn't buying a piece — she's buying into a way of getting dressed that solves a problem permanently.</div></div>
+    <div class="lv"><div class="lv-label">LA cultural identity</div><div class="lv-value">Warm, grounded, high-low fluent. Not aspirational in the European sense. Aspirational in the Los Angeles sense — which is warmer, more relaxed, and considerably more interesting.</div></div>
+    <div class="lv"><div class="lv-label">Founder-led authenticity</div><div class="lv-value">Sable's belief is the brand's belief. That coherence is rare and valuable. It cannot be manufactured after the fact.</div></div>
+  </div>
+
+  <!-- 09 -->
+  <div class="section">
+    <div class="section-header"><span class="section-num">09</span><span class="section-title">Competitive Landscape</span></div>
+    <p>These are the brands the <span class="sablyn">SABLYN</span> woman shops alongside and how we differ from each of them. Understanding this landscape is not about copying or avoiding — it is about being clear on the specific lane <span class="sablyn">SABLYN</span> occupies.</p>
+    <div class="sp"></div>
+    <div class="lv"><div class="lv-label">Toteme</div><div class="lv-value">What they do well: Grid discipline, extreme restraint, whitespace as a value signal. How <span class="sablyn">SABLYN</span> differs: Warmer, more tactile, more sensual. Toteme is clinical. <span class="sablyn">SABLYN</span> has a body.</div></div>
+    <div class="lv"><div class="lv-label">The Row</div><div class="lv-value">What they do well: The highest expression of quiet luxury. Total confidence. How <span class="sablyn">SABLYN</span> differs: More emotionally accessible. The Row is distant by design. <span class="sablyn">SABLYN</span> invites you in.</div></div>
+    <div class="lv"><div class="lv-label">Khaite</div><div class="lv-value">What they do well: Sensuality, femininity, the body. How <span class="sablyn">SABLYN</span> differs: More ease, less drama. Khaite has darkness. <span class="sablyn">SABLYN</span> is warmer and more resolved.</div></div>
+    <div class="lv"><div class="lv-label">Nili Lotan</div><div class="lv-value">What they do well: Effortless, body-close. How <span class="sablyn">SABLYN</span> differs: More material-forward, more poetic, more specifically Los Angeles. Nili Lotan is New York.</div></div>
+    <div class="lv"><div class="lv-label">FRAME</div><div class="lv-value">What they do well: California casual elevated. How <span class="sablyn">SABLYN</span> differs: More sensual, more intentional material story. FRAME is casual. <span class="sablyn">SABLYN</span> is ease — more considered.</div></div>
+    <div class="lv"><div class="lv-label">Vince</div><div class="lv-value">What they do well: Accessible luxury knitwear, reliable basics. How <span class="sablyn">SABLYN</span> differs: More poetic, more specific, more intentional. Vince is safe. <span class="sablyn">SABLYN</span> has a point of view.</div></div>
+    <div class="lv"><div class="lv-label">Lisa Yang</div><div class="lv-value">What they do well: Quiet, elevated knitwear. Closest in price point and customer sensibility. How <span class="sablyn">SABLYN</span> differs: More LA, more warmth, more founder presence. <span class="sablyn">SABLYN</span> has Sable.</div></div>
+  </div>
+
+  <!-- 10 -->
+  <div class="section">
+    <div class="section-header"><span class="section-num">10</span><span class="section-title">Anti-Positioning — What SABLYN Is Not</span></div>
+    <p>This section is as important as everything that precedes it. Clarity about what <span class="sablyn">SABLYN</span> is not protects the brand from the creative drift that affects every brand eventually. When something feels wrong, this list is usually why.</p>
+    <div class="sp"></div>
+    <div class="lv"><div class="lv-label">Not a trend brand</div><div class="lv-value"><span class="sablyn">SABLYN</span> does not chase what is happening in fashion right now. Ask: will this feel right in three years? If not, reconsider.</div></div>
+    <div class="lv"><div class="lv-label">Not a logomania brand</div><div class="lv-value"><span class="sablyn">SABLYN</span> does not use visible branding as a design element. The quality speaks.</div></div>
+    <div class="lv"><div class="lv-label">Not a beach brand</div><div class="lv-value">LA is not Malibu. The warmth and ease of this brand is urban and considered, not casual and sandy.</div></div>
+    <div class="lv"><div class="lv-label">Not trying too hard</div><div class="lv-value">The moment something feels like it is reaching, it is wrong. <span class="sablyn">SABLYN</span> asserts. It does not argue.</div></div>
+    <div class="lv"><div class="lv-label">Not cold</div><div class="lv-value">Restraint is not distance. Minimal is not unfriendly. <span class="sablyn">SABLYN</span> has warmth — specific and earned, but always present.</div></div>
+    <div class="lv"><div class="lv-label">Not generic DTC minimalism</div><div class="lv-value">The specificity — the LA-ness, the founder presence, the material obsession, the high-low ease — is what separates <span class="sablyn">SABLYN</span> from the aesthetic it superficially resembles.</div></div>
+    <div class="lv"><div class="lv-label">Does not over-explain</div><div class="lv-value">If you are explaining why something is good, you have already lost. The work asserts. The audience decides. Trust them.</div></div>
+  </div>
+
+  <!-- 11 -->
+  <div class="section">
+    <div class="section-header"><span class="section-num">11</span><span class="section-title">Brand Voice</span></div>
+    <p>The <span class="sablyn">SABLYN</span> brand voice is minimal, poetic, sensual, editorial, and quietly confident.</p>
+    <p>These are not tone descriptors applied to a generic template. They are the specific register that this brand has earned. Every word that appears under the <span class="sablyn">SABLYN</span> name should pass through this filter.</p>
+    <div class="sub-label">The Five Principles</div>
+    <div class="lv"><div class="lv-label">Restraint over decoration</div><div class="lv-value">The first instinct is usually to add. The right instinct is usually to remove. A single precise word is worth more than three approximate ones.</div></div>
+    <div class="lv"><div class="lv-label">Suggestion over explanation</div><div class="lv-value"><span class="sablyn">SABLYN</span> does not explain what it is or why it is good. The moment copy starts explaining, it starts losing.</div></div>
+    <div class="lv"><div class="lv-label">Emotion over information</div><div class="lv-value">Information should arrive inside an emotional experience, not precede it.</div></div>
+    <div class="lv"><div class="lv-label">Tone over trend</div><div class="lv-value">The voice does not change because a trend in copywriting has emerged. It is always <span class="sablyn">SABLYN</span>.</div></div>
+    <div class="lv"><div class="lv-label">Material over message</div><div class="lv-value">The clothes are the message. When copy draws attention to itself, something has gone wrong.</div></div>
+    <div class="sub-label">On Grit and Los Angeles</div>
+    <p>The <span class="sablyn">SABLYN</span> voice is warm and serene, but it is not soft in a way that loses its edge. Los Angeles is a city of contrasts — Michelin restaurants and street food, cashmere and concrete, polish and grit. The <span class="sablyn">SABLYN</span> woman navigates all of it without adjusting herself. The brand voice should carry a trace of that — the confidence of a woman who is never out of place, whose ease is earned not assumed. This is not a hard edge. It is a grounded one.</p>
+    <div class="sub-label">Sable's Voice</div>
+    <p>When writing as Sable — in founder letters, in Sable's Picks, in any content attributed to her directly — the register is completely different. Warm. Conversational. Simple. Short sentences. The kind of thing a real person would actually say. It should never sound like brand copy.</p>
+    <p>Using brand voice when writing as Sable makes her sound like a press release. Using Sable's voice for brand copy makes the brand sound like a personal diary. Both are wrong. Keep them separate.</p>
+    <div class="sub-label">Words and Phrases to Avoid</div>
+    <ul class="bullet-list">
+      <li>Luxury — <span class="sablyn">SABLYN</span> never calls itself this</li>
+      <li>Elevate / elevating — overused to meaninglessness</li>
+      <li>Transform / transforming — same</li>
+      <li>Empower / empowering — same</li>
+      <li>Curate / curated — same</li>
+      <li>"In today's..." — never</li>
+      <li>"Not X, it's Y" constructions — cheap and overused</li>
+      <li>Em dashes used decoratively — use a line break or a new sentence</li>
+      <li>Over-explanation of product — if you are describing it, you are doing it wrong</li>
+      <li>"Why to buy" language — the customer decides; we don't convince</li>
+    </ul>
+  </div>
+
+  <!-- 12 -->
+  <div class="section">
+    <div class="section-header"><span class="section-num">12</span><span class="section-title">How We Write — In Practice</span></div>
+    <div class="lv"><div class="lv-label">Campaign copy</div><div class="lv-value">Short. Imagistic. Built around a single feeling or idea. The headline is often the whole thing. The image does most of the work.</div></div>
+    <div class="lv"><div class="lv-label">Product descriptions</div><div class="lv-value">Sensory and specific. Something that makes you feel the fabric before you've touched it. The material note is the first reason to buy. Lead with it.</div></div>
+    <div class="lv"><div class="lv-label">Email subject lines</div><div class="lv-value">The best ones feel like an incomplete thought the customer finishes herself. "Where it begins." "The pieces that stay." "Less, but better." Curiosity over summary.</div></div>
+    <div class="lv"><div class="lv-label">Instagram captions</div><div class="lv-value">One or two lines. Never describe the image. Write alongside it. Add a dimension it doesn't already have.</div></div>
+    <div class="lv"><div class="lv-label">Founder communications</div><div class="lv-value">Short, warm, personal. Three to four sentences maximum. Sable's voice throughout. Signed "With love, Sable."</div></div>
+    <div class="lv"><div class="lv-label">Navigation and UI copy</div><div class="lv-value">Editorial, not functional. Consider what word communicates how the <span class="sablyn">SABLYN</span> woman thinks about getting dressed, not how a CMS organizes product types.</div></div>
+  </div>
+
+  <!-- 13 -->
+  <div class="section">
+    <div class="section-header"><span class="section-num">13</span><span class="section-title">How We Look — Visual Identity</span></div>
+    <p>This section documents <span class="sablyn">SABLYN</span>'s visual identity as it currently exists and as it is actively developing. A more comprehensive visual system is in progress.</p>
+    <div class="sub-label">Typography</div>
+    <div class="lv"><div class="lv-label">Primary</div><div class="lv-value">Avenir Black — used for the <span class="sablyn">SABLYN</span> wordmark and primary brand display. Used sparingly and with intention.</div></div>
+    <div class="lv"><div class="lv-label">Secondary</div><div class="lv-value">Avenir Next Regular — used for season names, editorial subheadings, and supporting copy. Never competes with the primary.</div></div>
+    <div class="lv"><div class="lv-label">Email</div><div class="lv-value">Jost as the web-safe equivalent. Fallback: Helvetica Neue, Helvetica, Arial.</div></div>
+    <p>The typographic register is quiet and confident. Type should feel chosen, not defaulted. Generous spacing. Nothing crowded.</p>
+    <div class="sub-label">Color</div>
+    <div class="lv"><div class="lv-label">The Foundation palette</div><div class="lv-value">Black and gardenia. The permanent colors — across every season, every collection, every year. <span class="sablyn">SABLYN</span>'s most essential visual expression.</div></div>
+    <div class="lv"><div class="lv-label">Seasonal palette</div><div class="lv-value">Built on core neutrals — dune, navy, cream — with seasonal pops introduced deliberately. Pops are exclamation points in a sentence of neutrals, not the whole sentence.</div></div>
+    <div class="lv"><div class="lv-label">Background color</div><div class="lv-value">Warm off-white (#FFFCFA), not pure white. This warmth is intentional. Pure white reads as clinical. The cream reads as considered.</div></div>
+    <div class="lv"><div class="lv-label">On color naming</div><div class="lv-value">Color names are part of the brand world but must be introduced with visual context. Color should always be shown before it is named.</div></div>
+    <div class="sub-label">Photography</div>
+    <p><span class="sablyn">SABLYN</span> shoots in two distinct modes. Both are essential. Neither is a substitute for the other.</p>
+    <p>On location, in real Los Angeles homes and private properties. Specific, inhabited spaces with a particular LA quality: warm stone pool decks, lush private gardens, dark wood-paneled rooms, golden hour light on a well-tended lawn. The location work is where the brand's LA identity is most directly expressed.</p>
+    <p>In studio, in a clean, art-directed environment that is warm and sophisticated but makes no attempt to look like a real home. More controlled, more abstract, more purely about the clothes and the body inside them. Studio is not a substitute for location — it is a different register entirely.</p>
+    <div class="lv"><div class="lv-label">Feeling first</div><div class="lv-value">Every image should establish a feeling before it shows a product. The atmosphere comes first.</div></div>
+    <div class="lv"><div class="lv-label">Light</div><div class="lv-value">Warm, directional, never flat. The quality of late afternoon Los Angeles light is the reference. Studio work should replicate this quality.</div></div>
+    <div class="lv"><div class="lv-label">Model direction</div><div class="lv-value">She is not performing for the camera. The moment she becomes aware of an audience is the moment the image stops working.</div></div>
+    <div class="lv"><div class="lv-label">The edge</div><div class="lv-value">The strongest <span class="sablyn">SABLYN</span> images have weight beneath the surface. An attitude that keeps them from being merely beautiful. Look for it in every shoot and protect it when found.</div></div>
+    <div class="lv"><div class="lv-label">Environment</div><div class="lv-value">Every surface, prop, and piece of furniture should feel chosen. Part of the world, not set dressing.</div></div>
+    <div class="sub-label">Casting</div>
+    <p>The <span class="sablyn">SABLYN</span> model is younger than the <span class="sablyn">SABLYN</span> customer. The customer is 35 to 55. The model is typically mid-to-late 20s to early 30s. The gap serves a purpose: the customer is not seeing herself. She is seeing the feeling she is buying into.</p>
+    <p>The model must not read too young. She should not look like a girl. She should look like a woman who has just fully arrived into herself — specific, settled, at home in her body and in the clothes.</p>
+    <div class="lv"><div class="lv-label">The face</div><div class="lv-value">Natural skin, luminous, with a quality of health. Minimal makeup. Natural brows. Soft lips. The effect: she probably has a skincare routine, you cannot tell what it is, and she has looked like this her whole life even though she has not.</div></div>
+    <div class="lv"><div class="lv-label">Hair</div><div class="lv-value">Warm-toned, loosely worn, with movement and natural texture. The particular in-between that belongs to a woman who has good hair and does something with it and makes both invisible.</div></div>
+    <div class="lv"><div class="lv-label">The quality to cast for</div><div class="lv-value">Self-possession. Completely comfortable being observed without performing for the observation. Something going on behind the eyes. Cast for this above everything else.</div></div>
+    <div class="sub-label">Email Template</div>
+    <div class="lv"><div class="lv-label">Hero</div><div class="lv-value">Full-bleed campaign image. <span class="sablyn">SABLYN</span> wordmark top in white. Campaign name in warm accent tone. Season identifier in white beneath. No additional copy.</div></div>
+    <div class="lv"><div class="lv-label">Copy block</div><div class="lv-value">Centered, Jost typeface, warm off-white (#FFFCFA). Headline bold caps. Body light weight. Three to four sentences maximum. Never explain. Suggest.</div></div>
+    <div class="lv"><div class="lv-label">CTA</div><div class="lv-value">Single button, centered, bordered, cream background. Text in caps. One destination per email.</div></div>
+    <div class="lv"><div class="lv-label">Product section</div><div class="lv-value">Two-column image grid. No captions. Let the product speak.</div></div>
+    <div class="lv"><div class="lv-label">Closing image</div><div class="lv-value">Full-bleed editorial or campaign shot. Should leave the reader with a feeling.</div></div>
+    <div class="lv"><div class="lv-label">Footer</div><div class="lv-value">SHOP left, INSTAGRAM right. Nothing else. No noise.</div></div>
+    <div class="callout"><p>The discipline of this format is what makes it feel like SABLYN. Resist the urge to add.</p></div>
+  </div>
+
+  <!-- 14 -->
+  <div class="section">
+    <div class="section-header"><span class="section-num">14</span><span class="section-title">The Foundation — The Permanent Wardrobe</span></div>
+    <p>The Foundation is <span class="sablyn">SABLYN</span>'s permanent collection — approximately 18 core styles that remain in stock season after season, always available in black and gardenia.</p>
+    <p>These are the pieces the brand is built on. The basic crew neck sweater. The cardigan. The Brynn pant. The rib tank. The foundational styles that anchor every wardrobe the brand touches.</p>
+    <p>The Foundation operates as a micro-brand within <span class="sablyn">SABLYN</span>. It shares the same DNA — the same materials, the same philosophy — but it has a distinct visual register. Shot entirely in black and white. The photography signals permanence. These pieces do not follow trend. They are always right.</p>
+    <div class="callout"><p>If someone is starting her SABLYN journey, The Foundation is where she begins.</p></div>
+    <p>Seasonal drops build on top of it — more color, more novelty, more trend. But The Foundation is always there underneath. The constant to the seasonal's variation.</p>
+    <p>The Foundation is not a basics line. It is not a value proposition. It is the clearest expression of what <span class="sablyn">SABLYN</span> actually believes — that the right pieces, in the right materials, solved for the body, are all you need.</p>
+  </div>
+
+  <!-- 15 -->
+  <div class="section">
+    <div class="section-header"><span class="section-num">15</span><span class="section-title">Content and Channel Strategy</span></div>
+    <p>The fundamental principle: never over-explain. Let image and tone do the work. Minimal copy increases perceived value. The more <span class="sablyn">SABLYN</span> says, the less it is worth.</p>
+    <div class="sub-label">The Funnel</div>
+    <div class="lv"><div class="lv-label">Top of funnel</div><div class="lv-value">Mood, world, identity. No selling. The customer should feel she has discovered something. The goal is feeling, not information.</div></div>
+    <div class="lv"><div class="lv-label">Middle of funnel</div><div class="lv-value">Product lightly in context. System shots. Day-to-night continuity. Founder voice. The goal is desire, not conversion.</div></div>
+    <div class="lv"><div class="lv-label">Bottom of funnel</div><div class="lv-value">Just enough clarity to convert. Material specifics. Product focus. A soft close. The goal is confidence, not persuasion.</div></div>
+    <div class="sub-label">On Paid Media</div>
+    <p>Paid channels require <span class="sablyn">SABLYN</span> to do a little more commercial work without losing the brand register. Copy should range across four territories: campaign-level, feeling-first, material-lead, and color story. The brand voice should never disappear, but the message can be more direct.</p>
+    <div class="sub-label">On Email</div>
+    <p>Email is where Sable's voice earns its greatest return. Personal communication from Sable directly — warm, specific, short — consistently outperforms editorial copy. The sequence model for campaign launches: campaign launch, product focus, color story, material story, Sable's picks. Each email has one job.</p>
+    <div class="sub-label">On Organic Social</div>
+    <p>Stillness over motion. One or two lines. Write alongside the image, not about it. Add a dimension the image doesn't already have. Never describe what is visible. The grid should feel like a curated body of work, not a content schedule.</p>
+  </div>
+
+  <!-- 16 -->
+  <div class="section">
+    <div class="section-header"><span class="section-num">16</span><span class="section-title">Working With SABLYN</span></div>
+    <p><span class="sablyn">SABLYN</span> has a clear point of view and a specific woman in mind. Everything in this document exists to help you understand both. The more clearly everyone working on this brand understands who she is and what she stands for, the better everything gets.</p>
+    <p>This is a founder-led brand. Sable's instincts are part of the product. When something feels off to her, it usually is. That instinct is the accumulated knowledge of the person who built the thing from the ground up. Respect it, even when it is hard to articulate.</p>
+    <p>Quality is not a positioning statement. It is the actual starting point. <span class="sablyn">SABLYN</span> uses 100% cashmere and 100% silk because those are the right materials, not because they are marketing talking points. Any creative or commercial decision that compromises material or construction quality in favor of margin, trend, or scale is a decision against the brand.</p>
+    <p>The customer is sophisticated. She knows what she is looking at. She does not need to be convinced of anything. The job is to show her, clearly and beautifully, what <span class="sablyn">SABLYN</span> is. She will do the rest.</p>
+    <p>When in doubt, do less. In copy, in design, in channel strategy — restraint is almost always right. The instinct to add is understandable. The discipline to remove is what makes <span class="sablyn">SABLYN</span> look like itself.</p>
+    <p>The gap between the quality of what <span class="sablyn">SABLYN</span> makes and the quality of how it is currently expressed digitally and creatively is significant. Closing that gap is the work. Every brief, every campaign, every email, every post is an opportunity to close it a little more.</p>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <span class="wordmark">SABLYN</span>
+  <span>Brand Bible — June 2026 — Confidential</span>
+</div>
+
+</body>
+</html>
